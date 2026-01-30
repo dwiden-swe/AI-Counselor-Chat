@@ -1,0 +1,101 @@
+Build a functional hackathon prototype called “AI Counsellor” using a modern React stack with strict stage-based flow.
+
+GOAL:
+Create a guided, decision-based study-abroad counselling platform. This is a hackathon MVP focused on correctness of flow, clarity, and AI-driven reasoning — not production readiness.
+
+TECH STACK:
+- Frontend: React + Tailwind CSS
+- Backend: Node.js with Express
+- Database: SQLite (or in-memory store if needed)
+- Authentication: Mock authentication (username-only session)
+- AI: Rule-based AI logic (NO external AI APIs)
+
+CORE REQUIREMENTS:
+
+1. STRICT STAGE-BASED FLOW (NON-BYPASSABLE)
+Landing → Login → Mandatory Onboarding → Dashboard → AI Counsellor → University Shortlist → University Lock → Application To-Dos
+
+Each stage must block the next until completed.
+
+2. PAGES / ROUTES
+- / (Landing page)
+- /login
+- /onboarding
+- /dashboard
+- /counsellor
+- /universities
+- /application
+
+3. LANDING PAGE
+- Headline: “Plan your study-abroad journey with a guided AI counsellor”
+- Short description
+- CTA buttons: Get Started, Login
+
+4. MOCK AUTHENTICATION
+- Username-only login
+- Store session in memory or local storage
+- Redirect to onboarding if profile not completed
+
+5. MANDATORY ONBOARDING FORM
+Collect and persist:
+- Education level, degree, graduation year, GPA
+- Intended degree, field, intake year, preferred countries
+- Budget range, funding type
+- IELTS/GRE status, SOP status
+
+User cannot access dashboard or AI counsellor until onboarding is complete.
+
+6. DASHBOARD
+Display:
+- Profile summary
+- Current stage indicator (Stage 1–4)
+- AI-generated profile strength (Strong / Average / Weak)
+- Auto-generated to-do list based on stage
+
+7. AI COUNSELLOR (RULE-BASED ENGINE)
+This is NOT a chatbot.
+
+The AI Counsellor must:
+- Analyze the user profile using rules
+- Explain strengths and gaps (e.g. low GPA, exams pending)
+- Recommend universities in Dream / Target / Safe categories
+- Explain WHY each university fits or is risky
+- Perform actions:
+  - Shortlist university
+  - Lock university
+  - Create / update to-do tasks
+
+8. UNIVERSITY DISCOVERY & LOGIC
+- Use dummy university dataset (hardcoded)
+- Each university shows:
+  - Cost level (Low / Medium / High)
+  - Acceptance chance (Low / Medium / High)
+  - Risk explanation
+- Allow shortlisting
+- Require at least ONE university to be LOCKED
+
+9. UNIVERSITY LOCKING (CRITICAL)
+- Locking a university updates the user stage
+- Application guidance remains locked until at least one university is locked
+- Allow unlock with a warning message
+
+10. APPLICATION GUIDANCE & TO-DOS
+Unlocked only after locking a university:
+- Show required documents
+- High-level timeline
+- AI-generated to-do list:
+  - SOP
+  - Exams
+  - Application forms
+- Allow marking tasks as completed
+
+11. CONSTRAINTS
+- Keep logic simple and readable
+- Focus on flow correctness over UI beauty
+- No real payments, no real submissions
+- No external AI APIs
+- App must run fully in Replit preview
+- Use a clean, understandable file structure
+
+DELIVERABLE:
+A working React + Node prototype demonstrating a strict, guided, AI-assisted decision flow for study-abroad planning.
